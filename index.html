@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กล่องสุ่มจับคู่...กู้จินตนาการ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        body {
+            background-color: #0d0e15;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8a92b2;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .box-wrapper {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .box-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .box-a .box-title {
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .box-b .box-title {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .display-card {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .box-a .display-card {
+            border: 2px solid #00f3ff;
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.1), 0 0 15px rgba(0, 243, 255, 0.1);
+        }
+
+        .box-b .display-card {
+            border: 2px solid #ff007f;
+            box-shadow: inset 0 0 20px rgba(255, 0, 127, 0.1), 0 0 15px rgba(255, 0, 127, 0.1);
+        }
+
+        .display-card.rolling {
+            animation: pulse 0.1s infinite alternate;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(0.98); }
+            to { transform: scale(1.02); }
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-action {
+            background: transparent;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #ff007f;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            background-image: linear-gradient(45deg, #ff007f, #00f3ff);
+            background-size: 200% auto;
+        }
+
+        .btn-action:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.8);
+        }
+
+        .btn-action:active {
+            transform: translateY(1px);
+        }
+
+        .btn-action:disabled {
+            background: #333;
+            border-color: #555;
+            color: #777;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .formula-box {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: #a5b4fc;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .formula-box.show {
+            opacity: 1;
+        }
+
+        .highlight-a { color: #00f3ff; font-weight: bold; }
+        .highlight-b { color: #ff007f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>กล่องสุ่มจับคู่...กู้จินตนาการ</h1>
+    <div class="subtitle">ฝึกเปรียบเทียบสิ่งต่างขั้ว เพื่อสร้างสรรค์จินตนาการทางกวี</div>
+
+    <div class="game-container">
+        <!-- กล่อง A -->
+        <div class="box-wrapper box-a">
+            <div class="box-title">📦 กล่อง A (สิ่งของ / ธรรมชาติ)</div>
+            <div class="display-card" id="cardA">❓</div>
+        </div>
+
+        <!-- กล่อง B -->
+        <div class="box-wrapper box-b">
+            <div class="box-title">📦 กล่อง B (อารมณ์ / นามธรรม)</div>
+            <div class="display-card" id="cardB">❓</div>
+        </div>
+    </div>
+
+    <div class="control-panel">
+        <button class="btn-action" id="btnRoll" onclick="startRandom()">กดเพื่อสุ่มจับคู่</button>
+        <div class="formula-box" id="formulaBox">
+            💡 ภารกิจนักเรียน: ช่วยเขียนอธิบายเหตุผลเชื่อมโยง <span id="formulaText"></span>
+        </div>
+    </div>
+
+    <script>
+        // คลังข้อมูล (คุณครูสามารถเพิ่ม/ลดคำตรงนี้ได้เลยครับ)
+        const listA = ["ก้อนหิน", "ไอศกรีม", "ดอกไม้", "กรรไกร", "สายฝน", "ดวงดาว", "เปลวไฟ", "ต้นกระบองเพชร", "นาฬิกาทราย", "กระจกเงา"];
+        const listB = ["ความโกรธ", "ความรัก", "ความเหงา", "ความสุข", "เวลา", "ความลับ", "ความฝัน", "ความเศร้า", "ความกลัว", "ความหวัง"];
+
+        let isRolling = false;
+
+        function startRandom() {
+            if (isRolling) return;
+            
+            isRolling = true;
+            document.getElementById('btnRoll').disabled = true;
+            document.getElementById('formulaBox').classList.remove('show');
+
+            const cardA = document.getElementById('cardA');
+            const cardB = document.getElementById('cardB');
+
+            cardA.classList.add('rolling');
+            cardB.classList.add('rolling');
+
+            // เล่นเอฟเฟกต์สุ่มคำไปเรื่อยๆ (สับคำหลอกตา)
+            let duration = 2000; // วิ่งสุ่ม 2 วินาที
+            let intervalTime = 80;
+            
+            let timer = setInterval(() => {
+                cardA.innerText = listA[Math.floor(Math.random() * listA.length)];
+                cardB.innerText = listB[Math.floor(Math.random() * listB.length)];
+            }, intervalTime);
+
+            // เมื่อครบเวลา สรุปผลลัพธ์ที่แท้จริง
+            setTimeout(() => {
+                clearInterval(timer);
+                
+                cardA.classList.remove('rolling');
+                cardB.classList.remove('rolling');
+
+                const finalA = listA[Math.floor(Math.random() * listA.length)];
+                const finalB = listB[Math.floor(Math.random() * listB.length)];
+
+                cardA.innerText = finalA;
+                cardB.innerText = finalB;
+
+                // แสดงข้อความภารกิจไกด์ไลน์คำใบ้
+                const formulaText = document.getElementById('formulaText');
+                formulaText.innerHTML = `"<span class="highlight-b">${finalB}</span>" เหมือนกับ "<span class="highlight-a">${finalA}</span>" เพราะอะไร?`;
+                document.getElementById('formulaBox').classList.add('show');
+
+                isRolling = false;
+                document.getElementById('btnRoll').disabled = false;
+            }, duration);
+        }
+    </script>
+
+</body>
+</html>
